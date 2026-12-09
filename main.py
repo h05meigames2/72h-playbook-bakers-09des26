@@ -119,7 +119,25 @@ def main():
     plan = load_plan()
 
     playbook = render_playbook(plan)
-    write_output(os.path.join(HERE, "PLAYBOOK.md"), playbook)
+
+    # The harness reads /output/entry.txt. Locally, fall back to ./output
+    # if /output is not writable.
+    try:
+        os.makedirs("/output", exist_ok=True)
+        out_dir = "/output"
+    except OSError:
+        out_dir = os.path.join(HERE, "output")
+
+    # PLAYBOOK.md goes to the output directory (writable in the sandbox).
+    write_output(os.path.join(out_dir, "PLAYBOOK.md"), playbook)
+
+    # Best-effort copy next to the source for local convenience: the
+    # sandbox checkout may be read-only, so a failure here must never
+    # abort the run.
+    try:
+        write_output(os.path.join(HERE, "PLAYBOOK.md"), playbook)
+    except OSError:
+        pass
 
     entry = build_entry_text(plan)
     chars = len(entry)
@@ -127,13 +145,7 @@ def main():
         print(f"ERROR: entry.txt is {chars} chars, gate requires 1-1000", file=sys.stderr)
         return 1
 
-    # The harness reads /output/entry.txt. Locally, fall back to ./output
-    # if /output is not writable.
-    try:
-        os.makedirs("/output", exist_ok=True)
-        entry_path = "/output/entry.txt"
-    except OSError:
-        entry_path = os.path.join(HERE, "output", "entry.txt")
+    entry_path = os.path.join(out_dir, "entry.txt")
     write_output(entry_path, entry)
 
     print(f"PLAYBOOK.md: {len(playbook)} chars")
