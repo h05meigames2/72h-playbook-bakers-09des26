@@ -35,7 +35,7 @@ Each page takes under 3 hours with your AI assistant: clone the demo, swap in he
 
 ### Hour 48-72 — Repeat + referrals
 
-Build for 2 more bakers the same way. Ask each happy baker: 'Know 2 bakers who still take orders in DMs? I will build theirs too.' Close client 3 and 4, collect the last $250. Total: 4 x $125 = $500.
+Hour 48-56: chase the 2 warmest non-replies with the follow-up DM below, then build for client 3 exactly as on day 2 — clone the demo, swap in her cakes and prices, publish on GitHub Pages, set up her WhatsApp catalogue. Hour 56-64: build for client 4 the same way; the moment each page is live, send the closing message and a payment reminder: '$125 by PayPal or bank transfer when ready — I will send the printable QR right after.' Hour 64-72: handover — send each baker the printable QR flyer (Canva free) plus a 5-line note on how to update prices herself, confirm both payments are in, then ask each happy baker: 'Know 2 bakers who still take orders in DMs? I will build theirs too.' Close client 3 and 4, collect the last $250. Total: 4 x $125 = $500.
 
 ## Exact outreach scripts (copy-paste)
 
